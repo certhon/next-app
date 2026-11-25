@@ -2,6 +2,7 @@
 // 列表页与详情页从这里读取；新文章加在数组最前面即可排在最新
 
 import type { Article, ArticleBlock } from './articles/types';
+import { article as hetongYinhuaShui } from './articles/hetong-yinhua-shui';
 import { article as gongziGeshuiKoujiao } from './articles/gongzi-geshui-koujiao';
 import { article as yingyeZhizhaoYishiBuling } from './articles/yingye-zhizhao-yishi-buling';
 import { article as qiyeSuodeshuiHuisuanQingjiao } from './articles/qiye-suodeshui-huisuan-qingjiao';
@@ -65,6 +66,7 @@ import { article as wangdianYingyeZhizhao } from './articles/wangdian-yingye-zhi
 export type { Article, ArticleBlock };
 
 export const articles: Article[] = [
+  hetongYinhuaShui,
   gongziGeshuiKoujiao,
   yingyeZhizhaoYishiBuling,
   qiyeSuodeshuiHuisuanQingjiao,
