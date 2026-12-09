@@ -169,6 +169,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.licheng.tech/news/fapiao-kaicuo-hongchong</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.licheng.tech/news/hetong-yinhua-shui</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>yearly</changefreq>
