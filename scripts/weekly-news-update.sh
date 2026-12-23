@@ -52,6 +52,13 @@ command -v npx >/dev/null || fail "找不到 npx（nvm 的 node 版本变更后�
 
 [ -z "$(git status --porcelain)" ] || fail "工作区有未提交改动，跳过本次自动更新"
 
+# 必须在 main 上提交，否则 push origin main 会空推（2026-10-28 起因停在 feature 分支，5 篇文章未上线）
+CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+if [ "$CURRENT_BRANCH" != "main" ]; then
+  log "当前分支为 $CURRENT_BRANCH，切回 main"
+  git checkout main || fail "无法切回 main 分支"
+fi
+
 git pull --ff-only origin main || fail "git pull 失败"
 
 BEFORE_HEAD=$(git rev-parse HEAD)
@@ -68,5 +75,9 @@ AFTER_HEAD=$(git rev-parse HEAD)
 npx next build || fail "二次 build 验证失败，已保留本地 commit 供人工检查，不 push"
 
 git push origin main || fail "push 失败，已保留本地 commit，可稍后手动 git push"
+
+# 兜底：确认远端 main 已包含本次 commit
+git fetch -q origin main && [ "$(git rev-parse origin/main)" = "$AFTER_HEAD" ] \
+  || fail "push 后远端 main 未包含本次 commit，请人工检查"
 
 log "===== 周更完成，已 push 触发部署 ====="
